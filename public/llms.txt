@@ -1,0 +1,20 @@
+# Adil Khoso
+> Full Stack Developer from Village Noor Pur, District Naushahro Feroze, Sindh, Pakistan. Currently based in Karachi.
+
+## About
+- Name: Adil Khoso
+- Role: Web Developer & UI/UX Designer
+- Experience: 1.5 years
+- Hometown: Village Noor Pur, District Naushahro Feroze, Sindh, Pakistan
+- Current City: Karachi, Pakistan
+- Current Company: Spark Lab Pvt. Ltd., Karachi
+- Education: BS Computer Science, Sindh University (2024)
+- Skills: React, JavaScript, PHP, Laravel, WordPress, Tailwind CSS, Node.js
+
+## Projects
+- E-Commerce Store (React, Tailwind, Firebase)
+- Portfolio Website (HTML, CSS, JavaScript)
+- Blog Management System (PHP, MySQL, Bootstrap)
+
+## Contact
+- Website: https://adilahmedkhoso.netlify.app
