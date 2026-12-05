@@ -27,24 +27,45 @@ const Navbar = ({ darkMode, toggleDarkMode }) => {
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
+    // SEO: Update document title and meta description based on active section
+    useEffect(() => {
+        const titles = {
+            home: 'Adil Khoso - Full Stack Developer & UI/UX Designer',
+            about: 'About Adil Khoso - Full Stack Developer from Sindh, Pakistan',
+            projects: 'Projects by Adil Khoso - React, PHP, Laravel Developer',
+            contact: 'Contact Adil Khoso - Full Stack Developer',
+        };
+        const descriptions = {
+            home: 'Adil Khoso is a Full Stack Developer with 1.5 years experience in React, PHP, Laravel, and WordPress. Based in Sindh, Pakistan.',
+            about: 'Learn about Adil Ahmed Khoso - Full Stack Developer at Spark Lab Pvt. Ltd., Karachi. CS graduate from Sindh University (2024).',
+            projects: 'Explore projects by Adil Khoso including E-Commerce Store, Portfolio Website, and Blog Management System.',
+            contact: 'Get in touch with Adil Khoso for freelance projects, internships, or collaboration.',
+        };
+        document.title = titles[activeSection] || titles.home;
+        const metaDesc = document.querySelector('meta[name="description"]');
+        if (metaDesc) {
+            metaDesc.setAttribute('content', descriptions[activeSection] || descriptions.home);
+        }
+    }, [activeSection]);
+
     const navItems = [
-        { name: 'Home', href: '#home', icon: (
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        { name: 'Home', href: '#home', ariaLabel: 'Go to homepage', icon: (
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
             </svg>
         )},
-        { name: 'About', href: '#about', icon: (
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        { name: 'About', href: '#about', ariaLabel: 'Learn about Adil Khoso', icon: (
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
             </svg>
         )},
-        { name: 'Projects', href: '#projects', icon: (
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        { name: 'Projects', href: '#projects', ariaLabel: 'View projects by Adil Khoso', icon: (
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
             </svg>
         )},
-        { name: 'Contact', href: '#contact', icon: (
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        { name: 'Contact', href: '#contact', ariaLabel: 'Contact Adil Khoso', icon: (
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
             </svg>
         )},
@@ -90,51 +111,20 @@ const Navbar = ({ darkMode, toggleDarkMode }) => {
         setIsMenuOpen(false);
     };
 
-    // Mobile menu variants
     const mobileMenuVariants = {
-        hidden: {
-            opacity: 0,
-            y: -20,
-            scale: 0.95,
-        },
+        hidden: { opacity: 0, y: -20, scale: 0.95 },
         visible: {
-            opacity: 1,
-            y: 0,
-            scale: 1,
-            transition: {
-                duration: 0.3,
-                ease: 'easeOut',
-                staggerChildren: 0.05,
-                delayChildren: 0.1,
-            },
+            opacity: 1, y: 0, scale: 1,
+            transition: { duration: 0.3, ease: 'easeOut', staggerChildren: 0.05, delayChildren: 0.1 },
         },
-        exit: {
-            opacity: 0,
-            y: -20,
-            scale: 0.95,
-            transition: {
-                duration: 0.2,
-                ease: 'easeIn',
-            },
-        },
+        exit: { opacity: 0, y: -20, scale: 0.95, transition: { duration: 0.2, ease: 'easeIn' } },
     };
 
     const mobileItemVariants = {
-        hidden: {
-            opacity: 0,
-            x: -20,
-        },
-        visible: {
-            opacity: 1,
-            x: 0,
-            transition: {
-                duration: 0.3,
-                ease: 'easeOut',
-            },
-        },
+        hidden: { opacity: 0, x: -20 },
+        visible: { opacity: 1, x: 0, transition: { duration: 0.3, ease: 'easeOut' } },
     };
 
-    // Overlay variants
     const overlayVariants = {
         hidden: { opacity: 0 },
         visible: { opacity: 1 },
@@ -149,15 +139,17 @@ const Navbar = ({ darkMode, toggleDarkMode }) => {
                     animate={{ y: 0, opacity: 1 }}
                     transition={{ duration: 0.5, ease: 'easeOut' }}
                     className={`flex items-center justify-between ${navBgClass} rounded-2xl sm:rounded-full px-4 sm:px-6 py-3 shadow-lg backdrop-blur-xl border ${colors.border} ${colors.shadow} max-w-5xl mx-auto w-full`}
+                    aria-label="Main navigation"
                 >
-                    {/* Logo */}
+                    {/* Logo with semantic link */}
                     <motion.a
                         href="/"
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
                         className="flex items-center space-x-2 shrink-0"
+                        aria-label="Adil Khoso - Home"
                     >
-                        <div className={`w-8 h-8 sm:w-9 sm:h-9 rounded-lg sm:rounded-full bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center`}>
+                        <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg sm:rounded-full bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center">
                             <span className="text-white font-bold text-sm sm:text-base">Adil</span>
                         </div>
                         <span className={`text-lg sm:text-xl font-bold ${colors.textPrimary} hidden sm:inline`}>
@@ -165,14 +157,17 @@ const Navbar = ({ darkMode, toggleDarkMode }) => {
                         </span>
                     </motion.a>
 
-                    {/* Desktop Navigation Links */}
-                    <div className="hidden lg:flex items-center space-x-1">
+                    {/* Desktop Navigation */}
+                    <div className="hidden lg:flex items-center space-x-1" role="menubar">
                         {navItems.map((item) => (
                             <a
                                 key={item.name}
                                 href={item.href}
                                 onClick={() => handleNavClick(item.name)}
                                 className="relative px-4 py-2"
+                                aria-label={item.ariaLabel}
+                                aria-current={activeSection === item.name.toLowerCase() ? 'page' : undefined}
+                                role="menuitem"
                             >
                                 <motion.span
                                     className={`font-medium text-sm transition-colors duration-300 ${
@@ -198,13 +193,12 @@ const Navbar = ({ darkMode, toggleDarkMode }) => {
 
                     {/* Right Side Buttons */}
                     <div className="flex items-center space-x-2 sm:space-x-3">
-                        {/* Dark Mode Toggle */}
                         <motion.button
                             onClick={toggleDarkMode}
                             whileHover={{ scale: 1.1 }}
                             whileTap={{ scale: 0.9 }}
                             className={`p-2 sm:p-2.5 rounded-xl sm:rounded-full transition-colors duration-300 ${colors.buttonBg}`}
-                            aria-label="Toggle dark mode"
+                            aria-label={darkMode ? "Switch to light mode" : "Switch to dark mode"}
                         >
                             <AnimatePresence mode="wait">
                                 {darkMode ? (
@@ -217,12 +211,9 @@ const Navbar = ({ darkMode, toggleDarkMode }) => {
                                         className="w-4 h-4 sm:w-5 sm:h-5 text-yellow-400"
                                         fill="currentColor"
                                         viewBox="0 0 20 20"
+                                        aria-hidden="true"
                                     >
-                                        <path
-                                            fillRule="evenodd"
-                                            d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"
-                                            clipRule="evenodd"
-                                        />
+                                        <path fillRule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clipRule="evenodd" />
                                     </motion.svg>
                                 ) : (
                                     <motion.svg
@@ -234,6 +225,7 @@ const Navbar = ({ darkMode, toggleDarkMode }) => {
                                         className="w-4 h-4 sm:w-5 sm:h-5 text-gray-800"
                                         fill="currentColor"
                                         viewBox="0 0 20 20"
+                                        aria-hidden="true"
                                     >
                                         <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" />
                                     </motion.svg>
@@ -241,13 +233,13 @@ const Navbar = ({ darkMode, toggleDarkMode }) => {
                             </AnimatePresence>
                         </motion.button>
 
-                        {/* Mobile Menu Button */}
                         <motion.button
                             onClick={() => setIsMenuOpen(!isMenuOpen)}
                             whileHover={{ scale: 1.1 }}
                             whileTap={{ scale: 0.9 }}
                             className={`lg:hidden p-2 sm:p-2.5 rounded-xl sm:rounded-full transition-colors duration-300 ${colors.buttonBg}`}
-                            aria-label="Toggle menu"
+                            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+                            aria-expanded={isMenuOpen}
                         >
                             <AnimatePresence mode="wait">
                                 {isMenuOpen ? (
@@ -261,13 +253,9 @@ const Navbar = ({ darkMode, toggleDarkMode }) => {
                                         fill="none"
                                         stroke="currentColor"
                                         viewBox="0 0 24 24"
+                                        aria-hidden="true"
                                     >
-                                        <path
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
-                                            strokeWidth={2}
-                                            d="M6 18L18 6M6 6l12 12"
-                                        />
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                                     </motion.svg>
                                 ) : (
                                     <motion.svg
@@ -280,13 +268,9 @@ const Navbar = ({ darkMode, toggleDarkMode }) => {
                                         fill="none"
                                         stroke="currentColor"
                                         viewBox="0 0 24 24"
+                                        aria-hidden="true"
                                     >
-                                        <path
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
-                                            strokeWidth={2}
-                                            d="M4 6h16M4 12h16M4 18h16"
-                                        />
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
                                     </motion.svg>
                                 )}
                             </AnimatePresence>
@@ -299,7 +283,6 @@ const Navbar = ({ darkMode, toggleDarkMode }) => {
             <AnimatePresence>
                 {isMenuOpen && (
                     <>
-                        {/* Backdrop */}
                         <motion.div
                             variants={overlayVariants}
                             initial="hidden"
@@ -308,40 +291,35 @@ const Navbar = ({ darkMode, toggleDarkMode }) => {
                             transition={{ duration: 0.2 }}
                             className="fixed inset-0 z-40 bg-black/20 backdrop-blur-sm lg:hidden"
                             onClick={() => setIsMenuOpen(false)}
+                            aria-hidden="true"
                         />
 
-                        {/* Mobile Menu Panel */}
                         <motion.div
                             variants={mobileMenuVariants}
                             initial="hidden"
                             animate="visible"
                             exit="exit"
                             className={`fixed top-20 left-3 right-3 sm:left-4 sm:right-4 z-40 ${colors.mobileBg} rounded-2xl shadow-2xl backdrop-blur-xl border ${colors.border} overflow-hidden lg:hidden`}
+                            role="dialog"
+                            aria-label="Mobile navigation menu"
                         >
                             <div className="p-4 sm:p-6">
-                                {/* Menu Header */}
                                 <div className={`flex items-center justify-between pb-4 mb-4 border-b ${colors.border}`}>
                                     <div className="flex items-center space-x-3">
-                                        <div className={`w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center`}>
+                                        <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center">
                                             <span className="text-white font-bold">A</span>
                                         </div>
                                         <div>
-                                            <p className={`font-bold ${colors.textPrimary}`}>Adil</p>
+                                            <p className={`font-bold ${colors.textPrimary}`}>Adil Khoso</p>
                                             <p className={`text-xs ${colors.textSecondary}`}>Full Stack Developer</p>
                                         </div>
                                     </div>
                                 </div>
 
-                                {/* Navigation Items */}
                                 <motion.div
                                     className="flex flex-col space-y-1 sm:space-y-2"
-                                    variants={{
-                                        visible: {
-                                            transition: {
-                                                staggerChildren: 0.08,
-                                            },
-                                        },
-                                    }}
+                                    variants={{ visible: { transition: { staggerChildren: 0.08 } } }}
+                                    role="menu"
                                 >
                                     {navItems.map((item) => (
                                         <motion.a
@@ -355,6 +333,9 @@ const Navbar = ({ darkMode, toggleDarkMode }) => {
                                                     ? `${colors.textActive} ${colors.mobileItemBg}`
                                                     : `${colors.textSecondary} ${colors.mobileItemHoverBg}`
                                             }`}
+                                            aria-label={item.ariaLabel}
+                                            aria-current={activeSection === item.name.toLowerCase() ? 'page' : undefined}
+                                            role="menuitem"
                                         >
                                             <span className={activeSection === item.name.toLowerCase() ? colors.textActive : colors.textSecondary}>
                                                 {item.icon}
@@ -371,7 +352,6 @@ const Navbar = ({ darkMode, toggleDarkMode }) => {
                                     ))}
                                 </motion.div>
 
-                                {/* Mobile CTA Button */}
                                 <motion.div
                                     variants={mobileItemVariants}
                                     className="mt-6 pt-4 border-t border-gray-200 dark:border-gray-700"
@@ -380,6 +360,7 @@ const Navbar = ({ darkMode, toggleDarkMode }) => {
                                         href="#contact"
                                         onClick={() => setIsMenuOpen(false)}
                                         className="block w-full text-center py-3.5 px-6 bg-gradient-to-r from-orange-500 to-amber-500 text-white font-semibold rounded-xl shadow-lg shadow-orange-500/25 hover:shadow-orange-500/40 transition-shadow duration-300"
+                                        aria-label="Contact Adil Khoso for collaboration"
                                     >
                                         Let's Talk
                                     </a>
